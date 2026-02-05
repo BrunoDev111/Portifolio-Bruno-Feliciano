@@ -35,7 +35,8 @@
         >
           <div class="project-image">
             <div class="project-icon">{{ project.icon }}</div>
-            <div class="project-overlay">
+            <span v-if="project.inProgress" class="badge-andamento">🚧 Em Andamento</span>
+            <div v-if="!project.inProgress" class="project-overlay">
               <a :href="project.github" target="_blank" class="overlay-btn">GitHub</a>
               <a :href="project.demo" target="_blank" class="overlay-btn">Demo</a>
             </div>
@@ -209,7 +210,7 @@ export default {
   overflow: hidden;
   box-shadow: 0 8px 32px rgba(0,0,0,0.2);
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  cursor: pointer;
+  cursor: default;
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -263,6 +264,25 @@ export default {
   100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
 }
 
+/* Badge Em Andamento */
+.badge-andamento {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.4rem 1.1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+}
+
 /* Overlay com Botões */
 .project-overlay {
   position: absolute;
@@ -290,6 +310,7 @@ export default {
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
+  cursor: pointer;
   transition: all 0.3s;
 }
 

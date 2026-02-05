@@ -52,21 +52,22 @@ state: {
                 demo: 'https://rafaelrezende-portifolio.netlify.app/',
                 featured: true // Projeto em destaque
                 },
-           
+            {
+                id: 6,
+                title: 'Sistema de Gestão para Restaurante',
+                description: 'Sistema completo de pedidos com gestão de cardápio e controle de mesas. Módulo de estoque, fornecedores e relatórios de vendas com controle financeiro.',
+                tech: ['Vue.js', 'TypeScript', 'Node.js', 'Express.js', 'MySQL'],
+                icon: '🍽️',
+                github: '',
+                demo: '',
+                inProgress: true
+            },
         ],
     skills:[
-                { name: 'HTML5', level: 70 },
-                { name: 'CSS3 & Animações', level: 70 },
-                { name: 'JavaScript', level: 50 },
-                { name: 'Vue.js', level: 60 },
-                { name: 'Vuex', level: 60 },
-                { name: 'Bootstrap 5', level: 30 },
-                { name: 'Node.js & Express', level: 20 },
-                { name: 'Firebase', level: 20 },
-                { name: 'jQuery', level: 15 },
-                { name: 'Git/GitHub', level: 10 },
-                { name: 'MongoDB', level: 10 },
-                { name: 'React.js', level: 10 }
+                { category: 'Front-end', items: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'Vue.js (v2/v3)', 'Vuex', 'Bootstrap 5', 'jQuery'] },
+                { category: 'Back-end', items: ['Node.js', 'Express.js', 'Python', 'Java'] },
+                { category: 'Banco de Dados', items: ['MySQL', 'MongoDB', 'Firebase'] },
+                { category: 'Ferramentas & Outros', items: ['Git/GitHub', 'SAP BASIS', 'Sistemas PDV'] }
             ],
             currentFilter: 'Todos',
             searchQuery: ''
@@ -95,11 +96,6 @@ getters: {
         )
     }
         return filtered 
-    },
-
-    //skill ordenadas por nivel 
-    sortedSkills: state =>{
-        return [...state.skills].sort((a,b) => b.level - a.level)
     },
 
      // tecnologias únicas para filtros

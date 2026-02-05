@@ -5,22 +5,21 @@
         Minhas <span class="highlight">Habilidades</span>
       </h2>
 
-      <div class="skills-list">
-        <div 
-          v-for="(skill, index) in sortedSkills"
-          :key="index"
-          class="skill-item animate__animated animate__fadeInUp"
-          :style="{ animationDelay: `${index * 0.1}s` }"
+      <div class="skills-grid">
+        <div
+          v-for="(group, gIndex) in skills"
+          :key="gIndex"
+          class="skill-category animate__animated animate__fadeInUp"
+          :style="{ animationDelay: `${gIndex * 0.15}s` }"
         >
-          <div class="skill-header">
-            <span class="skill-name">{{ skill.name }}</span>
-            <span class="skill-percent">{{ skill.level }}%</span>
-          </div>
-          <div class="skill-bar">
-            <div 
-              class="skill-progress"
-              :style="{ width: animateSkills ? `${skill.level}%` : '0%' }"
-            ></div>
+          <h3 class="category-title">{{ group.category }}</h3>
+          <div class="tags-wrap">
+            <span
+              v-for="(item, iIndex) in group.items"
+              :key="iIndex"
+              class="skill-tag animate__animated animate__fadeInUp"
+              :style="{ animationDelay: `${gIndex * 0.15 + iIndex * 0.07}s` }"
+            >{{ item }}</span>
           </div>
         </div>
       </div>
@@ -28,8 +27,8 @@
       <div class="stats-grid">
         <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s">
           <div class="stat-icon">💻</div>
-          <h3 class="stat-number">4</h3>
-          <p class="stat-label">Projetos Online</p>
+          <h3 class="stat-number">6</h3>
+          <p class="stat-label">Projetos</p>
         </div>
 
         <div class="stat-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s">
@@ -55,27 +54,16 @@
 </template>
 
 <script>
-import { computed, ref, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useStore } from 'vuex'
 
 export default {
   name: 'HabilidadesView',
   setup() {
     const store = useStore()
-    const animateSkills = ref(false)
+    const skills = computed(() => store.state.skills)
 
-    const sortedSkills = computed(() => store.getters.sortedSkills)
-
-    onMounted(() => {
-      setTimeout(() => {
-        animateSkills.value = true
-      }, 300)
-    })
-
-    return {
-      sortedSkills,
-      animateSkills
-    }
+    return { skills }
   }
 }
 </script>
@@ -113,71 +101,77 @@ export default {
   color: var(--primary);
 }
 
-/* Lista de Habilidades */
-.skills-list {
+/* Grid de categorias */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
   margin-bottom: 4rem;
 }
 
-.skill-item {
-  margin-bottom: 2rem;
+/* Bloco de uma categoria */
+.skill-category {
+  padding: 1.8rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.skill-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 0.5rem;
+.skill-category:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(255, 77, 0, 0.2);
+  border-color: rgba(255, 77, 0, 0.3);
 }
 
-.skill-name {
-  font-weight: 600;
+.dark-mode .skill-category {
+  background: rgba(26, 31, 58, 0.6);
+}
+
+.light-mode .skill-category {
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Título da categoria */
+.category-title {
   font-size: 1.1rem;
-  color: var(--text);
-}
-
-.skill-percent {
+  font-weight: 700;
   color: var(--primary);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid rgba(255, 77, 0, 0.25);
+}
+
+/* Tags de habilidades */
+.tags-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skill-tag {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.9rem;
   font-weight: 600;
-  font-size: 1.1rem;
+  background: linear-gradient(135deg, rgba(255, 77, 0, 0.15), rgba(255, 107, 53, 0.1));
+  border: 1px solid rgba(255, 77, 0, 0.3);
+  color: var(--text);
+  transition: background 0.3s, border-color 0.3s, transform 0.2s;
 }
 
-/* Barra de Progresso */
-.skill-bar {
-  height: 14px;
-  background: rgba(0,0,0,0.1);
-  border-radius: 10px;
-  overflow: hidden;
-  position: relative;
+.skill-tag:hover {
+  background: linear-gradient(135deg, rgba(255, 77, 0, 0.3), rgba(255, 107, 53, 0.25));
+  border-color: var(--primary);
+  transform: scale(1.05);
 }
 
-.dark-mode .skill-bar {
-  background: rgba(26, 31, 58, 0.8);
-  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
-}
-
-.skill-progress {
-  height: 100%;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-  border-radius: 10px;
-  transition: width 1.5s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Efeito de Brilho na Barra */
-.skill-progress::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-  animation: shimmer 2s infinite;
-}
-
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+.light-mode .skill-tag {
+  background: linear-gradient(135deg, rgba(255, 77, 0, 0.08), rgba(255, 107, 53, 0.06));
+  color: #333;
 }
 
 /* Grid de Estatísticas */

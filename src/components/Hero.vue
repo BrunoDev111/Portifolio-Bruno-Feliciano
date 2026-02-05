@@ -69,8 +69,11 @@ export default {
     name: 'Hero',
     methods: {
         downloadCV() {
-    window.open('https://curriculovirtualbruno.netlify.app/', '_blank');
-}
+            const link = document.createElement('a')
+            link.href = '/curriculo-bruno-feliciano.pdf'
+            link.download = 'Curriculo-Bruno-Feliciano.pdf'
+            link.click()
+        }
     }
 }
 </script>
